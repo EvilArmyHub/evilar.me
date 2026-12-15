@@ -91,10 +91,8 @@ async function fetchWebmentions(timeFrom: string | null, perPage = 1000) {
 		return null;
 	}
 
-	if (!WEBMENTION_API_KEY) {
-		console.warn("No webmention api token specified in .env");
-		return null;
-	}
+	// The API key is optional. Without it, use the local cache.
+	if (!WEBMENTION_API_KEY) return null;
 
 	const url = new URL("https://webmention.io/api/mentions.jf2");
 	url.searchParams.set("domain", hostName);

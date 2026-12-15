@@ -113,6 +113,19 @@ Plugins configured in `astro.config.ts`:
 - Rehype: Generates heading IDs, appends anchor links, protects external links, and unwraps direct images.
 - Remark: Adds estimated reading time, parses directive colon syntax, embeds GitHub cards, and enables admonition blocks (notes, tips, warnings).
 
+### Article images
+
+Local Markdown images in posts open individually. To group photos into a gallery, put each image on its own line inside a `:::gallery` block. Each block has independent navigation.
+
+```md
+:::gallery
+![Капибара](/images/cheeseburgers/01.avif)
+![Два чизбургера](/images/cheeseburgers/02.avif)
+:::
+```
+
+Paths are relative to `public/`. For a lighter grid, put smaller copies with the same filenames and aspect ratios in a sibling `thumbs/` directory, e.g. `public/images/cheeseburgers/thumbs/01.avif`. CSS crops only the grid cells. Without a thumbnail the grid uses the original image, and without JavaScript each link opens the full image directly.
+
 ## SEO, RSS, and Webmentions
 
 - SEO: Managed in `src/components/BaseHead.astro`.

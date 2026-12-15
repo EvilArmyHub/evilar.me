@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, render } from "astro:content";
 
+import ImageViewer from "@/components/blog/ImageViewer.astro";
 import Masthead from "@/components/blog/Masthead.astro";
 import ContentNav from "@/components/ContentNav.astro";
 import TOC from "@/components/blog/TOC.astro";
@@ -62,6 +63,7 @@ const legacyWebmentionUrls = legacyRoute ? [new URL(legacyRoute.source, siteConf
 			</div>
 		</div>
 	</article>
+	<ImageViewer />
 	<!-- Floating Action Buttons -->
 	<button
 		class="floating-action-btn floating-action-btn--scroll fixed end-4 bottom-8 z-[90] h-10 w-10 sm:end-8 sm:h-12 sm:w-12"
@@ -144,40 +146,6 @@ const legacyWebmentionUrls = legacyRoute ? [new URL(legacyRoute.source, siteConf
 		});
 	}
 
-	function initProseImages() {
-		const proseImages = document.querySelectorAll(".prose img") as NodeListOf<HTMLImageElement>;
-		proseImages.forEach((img) => {
-			const adjustImageStyle = () => {
-				if (img.naturalWidth === 0 || img.naturalHeight === 0) return;
-
-				// Keep pixel-art and small images crisp by disabling smoothing
-				if (img.naturalWidth < 840) {
-					img.style.imageRendering = "pixelated";
-				}
-
-				const ratio = img.naturalWidth / img.naturalHeight;
-				// Wide images (>= 16:10 ≈ 1.6, with margin down to 1.5) → full width
-				// Narrower images → 2/3 width, left-aligned (handled by CSS default)
-				if (ratio >= 1.5) {
-					img.style.width = "100%";
-				}
-			};
-
-			if (img.complete && img.naturalWidth > 0) {
-				adjustImageStyle();
-			} else {
-				// Use decode() for reliable dimension access (especially AVIF)
-				img
-					.decode()
-					.then(adjustImageStyle)
-					.catch(() => {
-						// Fallback to load event if decode fails
-						img.addEventListener("load", adjustImageStyle, { once: true });
-					});
-			}
-		});
-	}
-
 	function initProseVideos() {
 		const proseVideos = document.querySelectorAll(".prose video") as NodeListOf<HTMLVideoElement>;
 		proseVideos.forEach((video) => {
@@ -199,6 +167,5 @@ const legacyWebmentionUrls = legacyRoute ? [new URL(legacyRoute.source, siteConf
 	}
 
 	document.addEventListener("astro:page-load", initBlogPost);
-	document.addEventListener("astro:page-load", initProseImages);
 	document.addEventListener("astro:page-load", initProseVideos);
 </script>

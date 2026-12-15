@@ -15,6 +15,7 @@ import rehypeExternalLinks from "rehype-external-links";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 // Remark plugins
 import remarkDirective from "remark-directive"; /* Handle ::: directives as nodes */
+import { rehypePostImages } from "./src/plugins/rehype-post-images";
 import { rehypePublicImages } from "./src/plugins/rehype-public-images";
 import { rehypeVideos } from "./src/plugins/rehype-videos";
 import { remarkAdmonitions } from "./src/plugins/remark-admonitions"; /* Add admonitions */
@@ -74,6 +75,7 @@ export default defineConfig({
 				rehypeUnwrapImages,
 				rehypeVideos,
 				rehypePublicImages,
+				rehypePostImages,
 			],
 			remarkPlugins: [
 				remarkReadingTime,

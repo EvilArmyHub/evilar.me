@@ -1,0 +1,63 @@
+html:has(.pswp--open) {
+	overflow: hidden;
+}
+
+.pswp .pswp__top-bar {
+	align-items: center;
+	gap: 8px;
+	padding: 0 12px;
+	top: env(safe-area-inset-top);
+}
+
+.pswp .pswp__button,
+.pswp .pswp__counter {
+	margin: 0;
+	color: white;
+	background: rgb(24 24 27 / 70%);
+	border-radius: 50%;
+	backdrop-filter: blur(12px);
+}
+
+.pswp .pswp__counter {
+	padding-inline: 12px;
+	border-radius: 20px;
+	font-variant-numeric: tabular-nums;
+	opacity: 1;
+}
+
+.pswp .pswp__button {
+	width: 46px;
+	height: 46px;
+}
+
+.pswp .pswp__button:focus-visible {
+	outline: 2px solid white;
+	outline-offset: 2px;
+}
+
+.pswp .pswp__button:hover {
+	background: rgb(63 63 70 / 90%);
+}
+
+.pswp .pswp__button--arrow {
+	margin: -23px 12px 0;
+}
+
+.pswp__button [data-icon] {
+	width: 26px;
+	height: 26px;
+	margin: auto;
+	pointer-events: none;
+}
+
+.pswp--zoomed-in [data-icon="ph:magnifying-glass-plus"],
+.pswp:not(.pswp--zoomed-in) [data-icon="ph:magnifying-glass-minus"] {
+	display: none;
+}
+
+@media (pointer: coarse) {
+	.pswp .pswp__button--zoom,
+	.pswp .pswp__button--arrow {
+		display: none;
+	}
+}

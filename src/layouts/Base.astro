@@ -54,7 +54,7 @@ const {
 				"prefetch": [
 					{
 						"where": {
-							"href_matches": "/*"
+							"and": [{ "href_matches": "/*" }, { "not": { "selector_matches": ".image-link" } }]
 						},
 						"eagerness": "immediate"
 					}
@@ -62,7 +62,7 @@ const {
 				"prerender": [
 					{
 						"where": {
-							"href_matches": "/*"
+							"and": [{ "href_matches": "/*" }, { "not": { "selector_matches": ".image-link" } }]
 						},
 						"eagerness": "moderate"
 					}

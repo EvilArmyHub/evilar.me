@@ -6,6 +6,15 @@ import { visit } from "unist-util-visit";
 const wideAttribute = /^\{\.wide\}(?=\s|$)/;
 
 export const remarkImageAttributes: Plugin<[], Root> = () => (tree) => {
+	visit(tree, "containerDirective", (node) => {
+		if (node.name !== "gallery") return;
+		node.data = {
+			...node.data,
+			hName: "div",
+			hProperties: { className: ["image-grid", "not-prose"] },
+		};
+	});
+
 	visit(tree, "paragraph", (paragraph: Paragraph) => {
 		for (let index = 0; index < paragraph.children.length - 1; index++) {
 			const image = paragraph.children[index];

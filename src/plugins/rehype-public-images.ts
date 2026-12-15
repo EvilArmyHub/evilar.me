@@ -10,7 +10,7 @@ const imageDimensionsCache = new Map<string, { width: number; height: number } |
 /**
  * Rehype plugin to automatically optimize public images in Markdown content:
  * - Reads image dimensions (width/height) from public/ via sharp to eliminate CLS
- * - Adds loading="lazy" and decoding="async"
+ * - Configures image loading and decoding for posts and notes
  * - Injects data-image-component="true" to satisfy Astro performance audits
  */
 export const rehypePublicImages: Plugin<[], Root> = () => async (tree, file) => {
