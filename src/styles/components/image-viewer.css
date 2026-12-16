@@ -9,7 +9,7 @@ html:has(.pswp--open) {
 	top: env(safe-area-inset-top);
 }
 
-.pswp .pswp__button,
+:is(.pswp, world-map) .pswp__button,
 .pswp .pswp__counter {
 	margin: 0;
 	color: white;
@@ -25,17 +25,17 @@ html:has(.pswp--open) {
 	opacity: 1;
 }
 
-.pswp .pswp__button {
+:is(.pswp, world-map) .pswp__button {
 	width: 46px;
 	height: 46px;
 }
 
-.pswp .pswp__button:focus-visible {
+:is(.pswp, world-map) .pswp__button:focus-visible {
 	outline: 2px solid white;
 	outline-offset: 2px;
 }
 
-.pswp .pswp__button:hover {
+:is(.pswp, world-map) .pswp__button:hover {
 	background: rgb(63 63 70 / 90%);
 }
 

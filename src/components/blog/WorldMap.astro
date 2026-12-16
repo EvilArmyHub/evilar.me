@@ -1,0 +1,69 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<world-map class="not-prose relative block">
+	<div class="absolute top-0 right-0 flex gap-[8px]" role="group" aria-label="Масштаб карты">
+		<button
+			class="pswp__button"
+			type="button"
+			data-zoom="in"
+			title="Приблизить"
+			aria-label="Приблизить"
+		>
+			<Icon name="ph:magnifying-glass-plus" is:inline aria-hidden="true" />
+		</button>
+		<button
+			class="pswp__button"
+			type="button"
+			data-zoom="out"
+			title="Отдалить"
+			aria-label="Отдалить"
+		>
+			<Icon name="ph:magnifying-glass-minus" is:inline aria-hidden="true" />
+		</button>
+	</div>
+</world-map>
+
+<style>
+	:global(body:has(world-map)) {
+		isolation: isolate;
+	}
+
+	world-map {
+		margin-inline: calc(50% - 50vw + clamp(1rem, 4vw, 5rem));
+		aspect-ratio: 90 / 61;
+		--map-green: #2f7269;
+		--map-lime: #d4d985;
+		--map-border: var(--color-bg);
+		--map-land: color-mix(in oklab, var(--map-green) 15%, var(--color-bg));
+		--map-active: color-mix(in oklab, var(--color-link) 80%, var(--map-lime));
+		--map-hover: var(--map-green);
+		--map-dot: #10362d;
+		--map-dot-focus: #031a14;
+	}
+
+	:global(html[data-theme="dark"]) world-map {
+		--map-land: color-mix(in oklab, var(--map-green) 35%, var(--color-bg));
+		--map-active: color-mix(in oklab, var(--color-link) 65%, var(--map-green));
+		--map-hover: var(--map-lime);
+	}
+</style>
+
+<script>
+	import { createWorldMap } from "@/scripts/world-map.js";
+
+	class WorldMap extends HTMLElement {
+		private dispose?: () => void;
+
+		connectedCallback() {
+			this.dispose = createWorldMap(this);
+		}
+
+		disconnectedCallback() {
+			this.dispose?.();
+		}
+	}
+
+	customElements.define("world-map", WorldMap);
+</script>
